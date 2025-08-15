@@ -1,0 +1,21 @@
+{
+    "name": "poseidon2-circuit",
+    "version": "1.0.0",
+    "description": "Poseidon2 hash circuit implementation in circom",
+    "scripts": {
+        "test": "mocha",
+        "compile": "circom circuits/poseidon2.circom --wasm --r1cs --sym",
+        "setup": "snarkjs groth16 setup poseidon2.r1cs pot12_final.ptau poseidon2_0000.zkey",
+        "contribute": "snarkjs zkey contribute poseidon2_0000.zkey poseidon2_final.zkey",
+        "export-vkey": "snarkjs zkey export verificationkey poseidon2_final.zkey verification_key.json"
+    },
+    "dependencies": {
+        "circomlib": "^2.0.0",
+        "snarkjs": "^0.7.0"
+    },
+    "devDependencies": {
+        "chai": "^4.3.7",
+        "circom_tester": "^0.0.24",
+        "mocha": "^10.2.0"
+    }
+}
